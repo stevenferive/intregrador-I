@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Feliz Navidad · Tech Perú</title>
-<meta name="description" content="Tarjeta navideña interactiva de la comunidad Tech Perú: un árbol 3D con regalos que se abren con mensajes, música navideña y nuestro tigre con gorrito.">
-<meta property="og:title" content="¡Feliz Navidad, comunidad Tech Perú!">
+<title>Feliz Navidad · Tell Tech Perú</title>
+<meta name="description" content="Tarjeta navideña interactiva de la comunidad Tell Tech Perú: un árbol 3D con regalos que se abren con mensajes, música navideña y nuestro tigre con gorrito.">
+<meta property="og:title" content="¡Feliz Navidad, comunidad Tell Tech Perú!">
 <meta property="og:description" content="Abre los regalos del árbol y recibe un mensaje navideño.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='55' r='38' fill='%23ff8a1f'/%3E%3Cpath d='M14 40Q50-6 92 22L84 40Z' fill='%23d62839'/%3E%3Ccircle cx='92' cy='24' r='8' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,8 +60,9 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .logo.on{opacity:1;transform:none}
 .logo svg{width:clamp(54px,12vw,76px);height:clamp(54px,12vw,76px);filter:drop-shadow(0 4px 10px #0008);animation:bob 3.6s ease-in-out infinite}
 .word{text-align:left;line-height:.9}
-.word b{display:block;font:800 clamp(30px,7.4vw,46px)/.9 "Baloo 2",sans-serif;color:#fff;letter-spacing:-.01em}
+.word b{display:block;font:800 clamp(28px,6.8vw,44px)/.9 "Baloo 2",sans-serif;color:#fff;letter-spacing:-.01em}
 .word span{display:block;font:800 clamp(22px,5.4vw,32px)/1 "Baloo 2",sans-serif;background:linear-gradient(90deg,#ff8a1f,#ffd66b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.flag{display:inline-block;width:1.15em;height:.75em;margin-left:.3em;vertical-align:.02em;border-radius:3px;background:linear-gradient(90deg,#d91023 33.3%,#fff 33.3% 66.6%,#d91023 66.6%);box-shadow:0 1px 4px #0006}
 .word span i{font-style:normal;color:var(--red);-webkit-text-fill-color:#ff4757}
 .msg{opacity:0;transform:translateY(20px) scale(.94);transition:opacity 1.5s,transform 1.5s;margin-top:4px}
 .msg.on{opacity:1;transform:none}
@@ -74,12 +75,12 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 @media (max-height:700px) and (orientation:landscape){.msg p{display:none}}
 </style>
 <div id="top">
-  <div class="logo" id="logo"><svg aria-hidden="true"><use href="#tigre"/></svg><div class="word"><b>Tech</b><span>Per<i>ú</i></span></div></div>
+  <div class="logo" id="logo"><svg aria-hidden="true"><use href="#tigre"/></svg><div class="word"><b>Tell Tech</b><span>Per<i>ú</i><em class="flag" aria-label="Perú"></em></span></div></div>
   <div class="msg" id="msg">
     <h1>¡Feliz Navidad!</h1>
-    <h2>A toda nuestra comunidad Tech Perú</h2>
+    <h2>A toda nuestra comunidad Tell Tech Perú</h2>
     <p>Que el nacimiento del Niño Jesús llene nuestros hogares de amor, paz y esperanza, y que el 2027 nos encuentre aprendiendo, creando y creciendo juntos.</p>
-    <small>Con cariño, Tech Perú</small>
+    <small>Con cariño, Tell Tech Perú</small>
   </div>
 </div>
 
@@ -117,7 +118,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
 <div id="hint"><span id="hn">Toca un regalo para abrirlo · 0/8</span></div>
 <div id="card" role="dialog" aria-label="Mensaje del regalo"><button id="close" aria-label="Cerrar">✕</button><div id="track"></div><div class="cbar"><button id="prev" aria-label="Anterior">‹</button><span id="cnt">1 de 1</span><button id="next" aria-label="Siguiente">›</button></div></div>
-<div id="start"><svg aria-hidden="true"><use href="#tigre"/></svg><p>Un regalo de <span>Tech Perú</span></p><button id="go">Abrir regalo</button><small>Sube el volumen · luego toca los regalos del árbol</small></div>
+<div id="start"><svg aria-hidden="true"><use href="#tigre"/></svg><p>Un regalo de <span>Tell Tech Perú</span></p><button id="go">Abrir regalo</button><small>Sube el volumen · luego toca los regalos del árbol</small></div>
 <div class="ctl" id="ctl"><button id="mute" aria-label="Silenciar música">♪</button><button id="again" aria-label="Ver de nuevo">↺</button></div>
 
 <script>
@@ -224,7 +225,7 @@ const MSJ=[
  ['Cero errores 404 en tus sueños','Que encuentres todo lo que buscas: salud, trabajo, amor y nuevas metas.'],
  ['Más café, más ideas','Que el 2027 venga cargado de proyectos que te emocionen y aprendizajes que te hagan crecer.'],
  ['Tu mejor commit: la familia','Que la paz, la unión y el amor sean la rama principal de tu hogar.'],
- ['¡Feliz Navidad, Tech Perú!','Con la garra del tigre, vamos por un 2027 lleno de éxitos. ¡Un abrazo enorme a todos!']];
+ ['¡Feliz Navidad, Tell Tech Perú!','Con la garra del tigre, vamos por un 2027 lleno de éxitos. ¡Un abrazo enorme a todos!']];
 function resetGifts(){G.forEach(g=>g.open=-1);hint.classList.remove('on');msg.classList.remove('on');logo.classList.remove('on');updHint();closeCard();delete card.dataset.done}
 function opened(){return G.map((g,k)=>k).filter(k=>G[k].open>=0)}
 function updHint(){const n=opened().length;hn.textContent=n===G.length?'¡Abriste todos los regalos!':(W<480?`Toca un regalo · ${n}/${G.length}`:`Toca un regalo para abrirlo · ${n}/${G.length}`)}
@@ -236,7 +237,7 @@ cv.addEventListener('click',e=>{if(!started||card.classList.contains('on'))retur
   const g=G[best];if(g.open<0){g.open=t;burst(g.sx,g.sy,`rgb(${g.c})`);updHint();setTimeout(()=>showCard(best),650)}else showCard(best)});
 cv.addEventListener('mousemove',e=>{if(!started)return;cv.style.cursor=G.some(g=>Math.hypot(e.clientX-g.sx,e.clientY-g.sy)<g.sr)?'pointer':'default'});
 function showCard(k){list=opened();
-  track.innerHTML=list.map(i=>`<figure class="slide"><div class="gc"><svg aria-hidden="true"><use href="#tigre"/></svg><div class="n">Regalo ${i+1} de ${G.length}</div><h3>${MSJ[i][0]}</h3><p>${MSJ[i][1]}</p><div class="sig">Con cariño, Tech Perú</div></div></figure>`).join('');
+  track.innerHTML=list.map(i=>`<figure class="slide"><div class="gc"><svg aria-hidden="true"><use href="#tigre"/></svg><div class="n">Regalo ${i+1} de ${G.length}</div><h3>${MSJ[i][0]}</h3><p>${MSJ[i][1]}</p><div class="sig">Con cariño, Tell Tech Perú</div></div></figure>`).join('');
   card.classList.add('on');cur=list.indexOf(k);requestAnimationFrame(()=>{track.scrollTo({left:track.clientWidth*cur,behavior:'instant'});setCnt()});
   if(list.length===G.length&&!card.dataset.done){card.dataset.done=1;for(let i=0;i<4;i++)setTimeout(()=>burst(rnd(W*.2,W*.8),rnd(H*.2,H*.5),'#ff4757'),i*250)}}
 function setCnt(){cur=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));cnt.textContent=`${cur+1} de ${list.length}`;document.getElementById('prev').disabled=cur<=0;document.getElementById('next').disabled=cur>=list.length-1}
@@ -252,7 +253,7 @@ addEventListener('keydown',e=>{if(!card.classList.contains('on'))return;if(e.key
 const pre=document.getElementById('pre'),codeBox=document.getElementById('code');
 const SRC=`<span class="k">from</span> navidad <span class="k">import</span> Arbol, Regalo, Tigre
 
-comunidad = <span class="s">"Tech Perú"</span>
+comunidad = <span class="s">"Tell Tech Perú"</span>  <span class="cm"># 🇵🇪🐯</span>
 arbol = Arbol(altura=<span class="n">2.7</span>, luces=<span class="n">120</span>, cinta=<span class="s">"rayas de tigre"</span>)
 arbol.add(*[Regalo(mensaje=m) <span class="k">for</span> m <span class="k">in</span> deseos(<span class="n">2027</span>)])
 
